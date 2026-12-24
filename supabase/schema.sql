@@ -54,6 +54,7 @@ create table if not exists public.checkouts (
   id uuid primary key default gen_random_uuid(),
   equipment_id uuid not null references public.equipment(id),
   checked_out_by uuid not null references public.profiles(id),
+  holder_name text not null default '',
   checked_out_at timestamptz not null default now(),
   due_at date,
   returned_at timestamptz,
